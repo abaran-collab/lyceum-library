@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BOOKSPACE — Бібліотека ліцею</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+</head>
+
+<body class="bg-slate-50 text-slate-800">
+
+  <!-- Навігація -->
+  <header class="bg-white shadow-sm">
+    <nav class="container mx-auto px-5 py-4 flex flex-wrap justify-between items-center gap-4">
+      <a href="#home" class="text-2xl font-bold text-indigo-700">BOOKSPACE</a>
+
+      <div class="flex flex-wrap gap-4 text-sm font-medium">
+        <a href="#catalog" class="nav-link">Каталог</a>
+        <a href="#new" class="nav-link">Новинки</a>
+        <a href="#events" class="nav-link">Події</a>
+        <a href="#registration" class="nav-link">Запис</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Головний банер -->
+    <section id="home" class="hero text-white text-center px-5 py-24">
+      <h1 class="text-4xl md:text-5xl font-bold mb-5">Твоя бібліотека — твій простір</h1>
+      <p class="text-lg mb-8">Знаходь книги, відкривай нові історії та долучайся до подій.</p>
+      <a href="#catalog" class="main-button">Переглянути каталог</a>
+    </section>
+
+    <!-- Каталог -->
+    <section id="catalog" class="container mx-auto px-5 py-14">
+      <h2 class="section-title">Електронний каталог</h2>
+
+      <div class="grid md:grid-cols-3 gap-3 mb-8">
+        <input id="search" type="text" placeholder="Пошук за назвою або автором..." class="field md:col-span-1">
+
+        <select id="genreFilter" class="field">
+          <option value="">Усі жанри</option>
+        </select>
+
+        <select id="statusFilter" class="field">
+          <option value="">Усі статуси</option>
+          <option value="Вільна">Вільні</option>
+          <option value="Заброньована">Заброньовані</option>
+        </select>
+      </div>
+
+      <p id="booksMessage" class="text-center text-slate-500 mb-5">Завантаження книг...</p>
+      <div id="booksList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Новинки -->
+    <section id="new" class="bg-indigo-50 py-14">
+      <div class="container mx-auto px-5">
+        <h2 class="section-title">Новинки бібліотеки</h2>
+        <div id="newBooks" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </div>
+    </section>
+
+    <!-- Події -->
+    <section id="events" class="container mx-auto px-5 py-14">
+      <h2 class="section-title">Афіша подій</h2>
+      <p id="eventsMessage" class="text-center text-slate-500 mb-5">Завантаження подій...</p>
+      <div id="eventsList" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- Запис до бібліотеки -->
+    <section id="registration" class="bg-indigo-50 py-14">
+      <div class="container mx-auto px-5 max-w-2xl">
+        <h2 class="section-title">Запис до бібліотеки</h2>
+
+        <form id="registrationForm" class="form-box">
+          <label for="readerName">Прізвище та ім'я</label>
+          <input id="readerName" type="text" class="field" required>
+
+          <label for="readerClass">Клас</label>
+          <input id="readerClass" type="text" class="field" placeholder="Наприклад, 11-А" required>
+
+          <label for="readerEmail">Електронна пошта</label>
+          <input id="readerEmail" type="email" class="field" required>
+
+          <button type="submit" class="main-button w-full mt-5">Створити квиток</button>
+        </form>
+
+        <div id="ticket" class="ticket-box hidden mt-8">
+          <h3 class="text-2xl font-bold text-center mb-4">Електронний квиток</h3>
+          <p><strong>Номер квитка:</strong> <span id="ticketNumber"></span></p>
+          <p><strong>Читач:</strong> <span id="ticketName"></span></p>
+          <p><strong>Клас:</strong> <span id="ticketClass"></span></p>
+          <div id="qrcode" class="flex justify-center my-5"></div>
+          <button id="printTicket" type="button" class="main-button w-full">Друк / Зберегти PDF</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Бронювання -->
+    <section id="booking" class="container mx-auto px-5 py-14 max-w-2xl">
+      <h2 class="section-title">Бронювання книги</h2>
+
+      <form id="bookingForm" class="form-box">
+        <label for="bookingBook">Обрана книга</label>
+        <input id="bookingBook" class="field" type="text" readonly required>
+
+        <label for="bookingId">ID книги</label>
+        <input id="bookingId" class="field" type="text" readonly required>
+
+        <label for="bookingReader">ПІБ читача</label>
+        <input id="bookingReader" class="field" type="text" required>
+
+        <label for="bookingTicket">Номер читацького квитка</label>
+        <input id="bookingTicket" class="field" type="text" required>
+
+        <button type="submit" class="main-button w-full mt-5">Надіслати заявку</button>
+        <p id="bookingMessage" class="text-sm text-slate-500 mt-3"></p>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Підвал -->
+  <footer class="bg-slate-900 text-white text-center px-5 py-8">
+    <p class="text-xl font-bold mb-2">BOOKSPACE</p>
+    <p>Бібліотека ліцею</p>
+    <p class="mt-3 text-slate-300">Графік роботи: понеділок – п'ятниця, 09:00–16:00</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
